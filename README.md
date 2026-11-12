@@ -26,3 +26,4 @@ This project focuses on analyzing retail sales data to uncover actionable busine
 ## 👩‍💻 About the Author
 ## 👩‍💻 About the Author
 **Roxan** | Aspiring Data Analyst
+[Connect with me on LinkedIn](https://www.linkedin.com/in/roxan-analyst)
