@@ -1,29 +1,29 @@
-# AdventureWorks SQL Analysis 🚀
+# Sales & Customer Insights with SQL (AdventureWorks 2022)
 
-## 📌 Project Overview
-This project focuses on analyzing the **Microsoft AdventureWorks 2022** sample database to extract actionable business insights. AdventureWorks simulates a real-world manufacturing and sales company, making it an ideal dataset for practicing advanced SQL techniques and solving business problems.
+Analysis of the AdventureWorks 2022 sample database to answer core
+sales questions: which categories drive revenue and profit, who the
+most valuable customers are, and how sales trend over time.
 
-## 🎯 Business Questions to Answer
+## Business Questions
 - Which product categories generate the highest revenue and profit?
-- Who are the most valuable customers? (RFM Analysis)
+- Who are the most valuable customers? (RFM analysis)
 - What are the monthly sales trends and year-over-year growth?
-- How can we optimize inventory and identify underperforming products?
+- Which products underperform, and how can inventory be optimized?
 
-## 🛠️ Tools & Technologies
-- **SQL Server Management Studio (SSMS)**
-- **T-SQL** (Common Table Expressions, Window Functions, Complex JOINs)
-- **Database:** Microsoft AdventureWorks 2022
+## Tools & Methods
+- SQL Server Management Studio (SSMS), T-SQL
+- CTEs for readable multi-step logic
+- Window functions (NTILE, LAG) for RFM scoring and YoY growth
+- Multi-table JOINs across the Sales and Production schemas
 
-## 📂 Repository Structure
-- `sql_scripts/` : Contains SQL queries for analysis
-  - `01_basic_exploration.sql` - Initial data exploration and aggregation
-  - `02_category_profit.sql` - Revenue and profit analysis by product category
-  - *(More scripts will be added as the project progresses)*
+## How to Run
+1. Restore the AdventureWorks 2022 database (`AdventureWorks2022.bak`) in SSMS.
+2. Run the scripts in `sql_scripts/` in numerical order.
 
-## 🚀 Key Insights 
-*(This section will be updated with findings as the analysis advances.)*
-- *(Insight 1 will go here once the first analysis is complete)*
+## Key Insights
+_(add 3–5 insights with real numbers)_
 
-## 👩‍💻 About the Author
-**Roxan** | Aspiring Data Analyst
-[Connect with me on LinkedIn](https://www.linkedin.com/in/roxan-analyst)
+## Roadmap
+- RFM customer segmentation
+- Monthly trend and YoY analysis
+- Inventory and underperforming products
