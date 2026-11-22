@@ -10,7 +10,7 @@ WITH CategoryCosts AS (
         pc.ProductCategoryID,
         pc.Name AS CategoryName,
         SUM(sod.LineTotal) AS TotalSales,
-        SUM(sod.StandardCost * sod.OrderQty) AS TotalCost
+        SUM(p.StandardCost * sod.OrderQty) AS TotalCost
     FROM Sales.SalesOrderDetail AS sod
     JOIN Production.Product AS p 
         ON p.ProductID = sod.ProductID
