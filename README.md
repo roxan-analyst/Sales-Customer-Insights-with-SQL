@@ -1,8 +1,6 @@
 # Sales & Customer Insights with SQL (AdventureWorks 2022)
 
-Analysis of the AdventureWorks 2022 sample database to answer core
-sales questions: which categories drive revenue and profit, who the
-most valuable customers are, and how sales trend over time.
+Analysis of the Microsoft AdventureWorks 2022 sample database to answer core sales questions: which product categories drive revenue and profit, who the most valuable customers are, and how sales trend over time.
 
 ## Business Questions
 - Which product categories generate the highest revenue and profit?
@@ -11,19 +9,50 @@ most valuable customers are, and how sales trend over time.
 - Which products underperform, and how can inventory be optimized?
 
 ## Tools & Methods
-- SQL Server Management Studio (SSMS), T-SQL
-- CTEs for readable multi-step logic
-- Window functions (NTILE, LAG) for RFM scoring and YoY growth
-- Multi-table JOINs across the Sales and Production schemas
+- SQL Server Management Studio (SSMS)
+- T-SQL: aggregations and multi-table JOINs across the Sales and Production schemas
+- Common Table Expressions (CTEs) to keep multi-step logic readable
+- Planned: window functions (NTILE for RFM scoring, LAG for year-over-year growth)
+
+## Data Source
+[AdventureWorks 2022](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) sample database from Microsoft.
 
 ## How to Run
-1. Restore the AdventureWorks 2022 database (`AdventureWorks2022.bak`) in SSMS.
-2. Run the scripts in `sql_scripts/` in numerical order.
+1. Download and restore the AdventureWorks 2022 database (`AdventureWorks2022.bak`) in SSMS.
+2. Open the scripts in `sql_scripts/` and run them in numerical order.
+
+## Repository Structure
+```
+sql_scripts/
+  01_basic_exploration.sql   Initial data exploration and aggregation
+  02_category_profit.sql     Revenue and profit by product category
+images/
+  02_category_profit.jpg     Output of the category profit query
+```
 
 ## Key Insights
-_(add 3–5 insights with real numbers)_
+
+Profit is calculated as total sales minus total cost.
+
+| Category | Sales | Profit | Margin |
+|---|---|---|---|
+| Bikes | $94.65M | $7.94M | 8.38% |
+| Accessories | $1.27M | $0.64M | 50.03% |
+| Components | $11.80M | $0.49M | 4.15% |
+| Clothing | $2.12M | $0.31M | 14.57% |
+
+1. **Bikes dominate revenue but not margin.** Bikes generate $94.65M, about 86% of total sales across the four categories, at a margin of only 8.38%.
+2. **Accessories are the most profitable per dollar.** With a 50.03% margin, Accessories earn $0.64M profit from just $1.27M in sales, more than Components ($0.49M) with roughly one-tenth of the revenue.
+3. **Components are the weakest category.** $11.80M in sales yields only $0.49M profit (4.15% margin), so pricing or cost structure deserves a closer look.
+4. **Clothing sits in the middle.** $2.12M in sales, $0.31M profit, 14.57% margin.
+
+![Category profit results](images/02_category_profit.jpg)
 
 ## Roadmap
 - RFM customer segmentation
-- Monthly trend and YoY analysis
+- Monthly trend and year-over-year growth
 - Inventory and underperforming products
+
+## About the Author
+**Roxan** | Aspiring Data Analyst
+[LinkedIn](https://www.linkedin.com/in/roxan-analyst)
