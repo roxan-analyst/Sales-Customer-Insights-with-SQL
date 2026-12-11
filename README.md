@@ -26,13 +26,15 @@ Analysis of the Microsoft AdventureWorks 2022 sample database to answer core sal
 sql_scripts/
   01_basic_exploration.sql   Initial data exploration and aggregation
   02_category_profit.sql     Revenue and profit by product category
+  03_top_customers.sql       Top 10 customers by revenue (shipped orders)
 images/
   02_category_profit.jpg     Output of the category profit query
+  03_top_customers.jpg       Output of the top customers query
 ```
 
 ## Key Insights
 
-Profit is calculated as total sales minus total cost.
+Profit is gross profit: total sales (line totals after discounts) minus total cost (product standard cost × quantity sold).
 
 | Category | Sales | Profit | Margin |
 |---|---|---|---|
@@ -47,6 +49,12 @@ Profit is calculated as total sales minus total cost.
 4. **Clothing sits in the middle.** $2.12M in sales, $0.31M profit, 14.57% margin.
 
 ![Category profit results](images/02_category_profit.jpg)
+
+5. **Top customers are driven by order size, not frequency.** The top 10 customers (about 0.05% of 19,119 customers) generated $8.93M, roughly 7.3% of the $123.2M total due on shipped orders. Nine of them placed exactly 12 orders; the one with the fewest (8) still ranks seventh, with an average order value of about $105K.
+
+![Top 10 customers](images/03_top_customers.jpg)
+
+Note: customer revenue uses `TotalDue` (includes tax and freight) on shipped orders, while category sales use `LineTotal` (product revenue after discounts).
 
 ## Roadmap
 - RFM customer segmentation
